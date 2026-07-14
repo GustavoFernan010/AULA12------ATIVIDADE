@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Agente Comercial — Console de Despacho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="deck">
+    <header class="deck__header">
+      <div class="deck__brand">
+        <span class="deck__mark">AC</span>
+        <div class="deck__title-block">
+          <h1 class="deck__title">Agente Comercial</h1>
+          <p class="deck__subtitle">console de despacho · e-mails, negociação &amp; decisão</p>
+        </div>
+      </div>
+      <div class="deck__status" id="status-indicator">
+        <span class="deck__status-dot"></span>
+        <span class="deck__status-text">operando</span>
+      </div>
+    </header>
+
+    <div class="deck__ticker" aria-hidden="true">
+      <div class="deck__ticker-track">
+        <span>REDIGIR E-MAIL</span><span>·</span>
+        <span>REVISAR PROPOSTA</span><span>·</span>
+        <span>ANALISAR NEGOCIAÇÃO</span><span>·</span>
+        <span>DECIDIR PRAZO</span><span>·</span>
+        <span>FOLLOW-UP CLIENTE</span><span>·</span>
+        <span>REDIGIR E-MAIL</span><span>·</span>
+        <span>REVISAR PROPOSTA</span><span>·</span>
+        <span>ANALISAR NEGOCIAÇÃO</span><span>·</span>
+        <span>DECIDIR PRAZO</span><span>·</span>
+        <span>FOLLOW-UP CLIENTE</span><span>·</span>
+      </div>
+    </div>
+
+    <main class="deck__log" id="chat-log">
+      <div class="ticket ticket--agent">
+        <div class="ticket__meta">
+          <span class="ticket__from">AGENTE</span>
+          <span class="ticket__id">MANIFESTO Nº 0001</span>
+        </div>
+        <p class="ticket__body">
+          Console pronto. Me manda o rascunho de um e-mail, uma dúvida sobre negociação
+          ou uma decisão que você precisa bater o martelo — eu te ajudo a resolver rápido.
+        </p>
+      </div>
+    </main>
+
+    <form class="deck__composer" id="composer">
+      <textarea
+        id="message-input"
+        class="deck__input"
+        placeholder="Descreva o e-mail, a negociação ou a decisão que precisa de ajuda..."
+        rows="2"
+        maxlength="4000"
+      ></textarea>
+      <button type="submit" class="deck__send" id="send-button">
+        <span>despachar</span>
+      </button>
+    </form>
+    <p class="deck__hint">Enter envia · Shift+Enter quebra linha</p>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

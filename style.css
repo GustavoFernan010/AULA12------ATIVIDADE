@@ -1,0 +1,319 @@
+:root {
+  --navy-deep: #0f1b2b;
+  --navy-panel: #16273d;
+  --slate-line: #2a3f59;
+  --paper: #ede7da;
+  --paper-dim: #b9b3a4;
+  --amber: #e8a33d;
+  --amber-dim: #a97a34;
+  --teal: #4a7c82;
+  --radius: 3px;
+  --font-display: "Oswald", sans-serif;
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--navy-deep);
+  background-image:
+    linear-gradient(var(--slate-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--slate-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: center;
+  background-color: var(--navy-deep);
+  color: var(--paper);
+  font-family: var(--font-body);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+
+.deck {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  background: var(--navy-panel);
+  border: 1px solid var(--slate-line);
+  border-radius: var(--radius);
+  box-shadow: 0 30px 60px -25px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  min-height: min(720px, 90vh);
+}
+
+/* ---------- Header ---------- */
+
+.deck__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--slate-line);
+}
+
+.deck__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.deck__mark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--navy-deep);
+  background: var(--amber);
+  padding: 8px 10px;
+  border-radius: var(--radius);
+}
+
+.deck__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  margin: 0;
+  color: var(--paper);
+}
+
+.deck__subtitle {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: var(--paper-dim);
+  text-transform: lowercase;
+}
+
+.deck__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+}
+
+.deck__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 0 rgba(74, 124, 130, 0.6);
+  animation: pulse 2.4s infinite;
+}
+
+.deck__status--busy .deck__status-dot {
+  background: var(--amber);
+  box-shadow: 0 0 0 0 rgba(232, 163, 61, 0.6);
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(74, 124, 130, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(74, 124, 130, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 124, 130, 0); }
+}
+
+/* ---------- Ticker ---------- */
+
+.deck__ticker {
+  border-bottom: 1px solid var(--slate-line);
+  background: rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 7px 0;
+}
+
+.deck__ticker-track {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--amber-dim);
+  animation: scroll-ticker 32s linear infinite;
+}
+
+.deck__ticker-track span {
+  margin: 0 10px;
+}
+
+@keyframes scroll-ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Log / messages ---------- */
+
+.deck__log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ticket {
+  position: relative;
+  max-width: 88%;
+  padding: 12px 14px 10px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.ticket__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  opacity: 0.7;
+}
+
+.ticket__body {
+  margin: 0;
+}
+
+.ticket--agent {
+  align-self: flex-start;
+  background: rgba(74, 124, 130, 0.14);
+  border: 1px dashed rgba(74, 124, 130, 0.55);
+  color: var(--paper);
+}
+
+.ticket--user {
+  align-self: flex-end;
+  background: rgba(232, 163, 61, 0.14);
+  border: 1px dashed rgba(232, 163, 61, 0.55);
+  color: var(--paper);
+}
+
+.ticket--error {
+  align-self: flex-start;
+  background: rgba(200, 80, 60, 0.12);
+  border: 1px dashed rgba(200, 80, 60, 0.55);
+}
+
+.ticket--pending .ticket__body {
+  color: var(--paper-dim);
+  font-style: italic;
+}
+
+/* ---------- Composer ---------- */
+
+.deck__composer {
+  display: flex;
+  gap: 10px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--slate-line);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.deck__input {
+  flex: 1;
+  resize: none;
+  background: var(--navy-deep);
+  border: 1px solid var(--slate-line);
+  border-radius: var(--radius);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 14px;
+  padding: 10px 12px;
+  line-height: 1.5;
+}
+
+.deck__input:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+
+.deck__input::placeholder {
+  color: var(--paper-dim);
+}
+
+.deck__send {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy-deep);
+  background: var(--amber);
+  border: none;
+  border-radius: var(--radius);
+  padding: 0 20px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.deck__send:hover:not(:disabled) {
+  background: #f3b354;
+}
+
+.deck__send:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.deck__send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.deck__send:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 2px;
+}
+
+.deck__hint {
+  margin: 0;
+  padding: 8px 20px 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--paper-dim);
+  text-align: right;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+  body {
+    padding: 0;
+  }
+  .deck {
+    max-width: 100%;
+    min-height: 100vh;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  .ticket {
+    max-width: 94%;
+  }
+}
